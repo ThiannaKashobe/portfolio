@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Cynthia Pembe Kashobe, développeuse Web Full-Stack spécialisée en Python, React, Django, WordPress et solutions web.">
+  <title>Cynthia Pembe Kashobe — Développeuse Web Full-Stack</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --primary: #0f766e;
+      --primary-dark: #0b5d57;
+      --line: #e4e7ec;
+      --soft: #ecfdf5;
+      --dark: #101828;
+      --radius: 18px;
+      --shadow: 0 12px 35px rgba(16, 24, 40, .08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -.02em;
+    }
+
+    .logo span { color: var(--primary); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+    }
+
+    nav a {
+      color: #475467;
+      font-size: .94rem;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    section { padding: 95px 0; scroll-margin-top: 70px; }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(15,118,110,.12), transparent 30%),
+        linear-gradient(135deg, #ffffff, #f7f8fa);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.2rem);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+      margin-bottom: 24px;
+    }
+
+    h1 span { color: var(--primary); }
+
+    .hero p {
+      max-width: 690px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 13px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      transition: .2s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline { color: var(--primary); background: #fff; }
+    .btn-outline:hover { background: var(--soft); }
+
+    .hero-card {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card .code {
+      color: #98a2b3;
+      font-family: Consolas, monospace;
+      font-size: .82rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+    }
+
+    .hero-card li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      color: #d0d5dd;
+    }
+
+    .section-head { margin-bottom: 42px; }
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); max-width: 700px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 55px;
+    }
+
+    .about-highlight {
+      background: var(--soft);
+      border: 1px solid #d1fae5;
+      padding: 30px;
+      border-radius: var(--radius);
+    }
+
+    .about-highlight strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .about-text { color: #475467; }
+    .about-text p + p { margin-top: 17px; }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 25px;
+    }
+
+    .skill-card h3 { margin-bottom: 16px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .94rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .tag {
+      background: #f2f4f7;
+      color: #344054;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .projects { display: grid; gap: 22px; }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 25px;
+      box-shadow: 0 5px 18px rgba(16,24,40,.03);
+    }
+
+    .project-number {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .project h3 { font-size: 1.45rem; margin-bottom: 7px; }
+    .project .status {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary);
+      margin-bottom: 13px;
+    }
+
+    .project p { color: var(--muted); }
+    .project ul {
+      margin: 16px 0 0 20px;
+      color: #475467;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .timeline { display: grid; gap: 18px; }
+
+    .experience-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      padding: 24px 28px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .experience-item h3 { margin-bottom: 4px; }
+    .experience-item .date { color: var(--primary); font-size: .9rem; font-weight: 700; }
+    .experience-item p { color: var(--muted); margin-top: 8px; }
+
+    .education {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .education-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 27px;
+    }
+
+    .education-card h3 { margin-bottom: 8px; }
+    .education-card p { color: var(--muted); }
+
+    .contact {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .contact .section-head p { color: #98a2b3; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 50px;
+    }
+
+    .contact-info { display: grid; gap: 15px; }
+    .contact-info a, .contact-info div {
+      padding: 15px 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      color: #d0d5dd;
+    }
+
+    form {
+      background: #fff;
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .field { margin-bottom: 17px; }
+    label { display: block; font-weight: 700; margin-bottom: 7px; font-size: .9rem; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #d0d5dd;
+      border-radius: 9px;
+      padding: 12px 13px;
+      font: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,118,110,.1);
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    footer {
+      background: #0b1220;
+      color: #98a2b3;
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: .88rem;
+    }
+
+    .footer-inner a { color: #d0d5dd; }
+
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 70px 0; }
+    }
+
+    @media (max-width: 700px) {
+      section { padding: 70px 0; }
+
+      .menu-btn { display: block; }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 20px 4%;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul.open { display: flex; }
+
+      .skills, .education { grid-template-columns: 1fr; }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#accueil" class="logo">Cynthia <span>Pembe</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+
+    <nav>
+      <ul id="navList">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#experience">Expérience</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="accueil">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Portfolio professionnel</div>
+        <h1>Développeuse Web <span>Full-Stack</span></h1>
+        <p>
+          Je conçois et développe des sites web, des applications et des solutions
+          numériques avec une approche orientée fonctionnalité, simplicité et expérience utilisateur.
+        </p>
+
+        <div class="buttons">
+          <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+          <a class="btn btn-outline" href="#contact">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="code">&lt;developer /&gt;</div>
+        <h2>Créer des solutions web utiles et fiables.</h2>
+        <ul>
+          <li>Python · Django · Flask</li>
+          <li>React · JavaScript · TypeScript</li>
+          <li>WordPress · Elementor · Divi</li>
+          <li>API REST · SQL · Git</li>
+          <li>Kinshasa, RDC</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">À propos</div>
+        <h2>Un profil technique polyvalent</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-highlight">
+          <strong>Web Full-Stack</strong>
+          <span>Développement front-end, back-end, bases de données et CMS.</span>
+        </div>
+
+        <div class="about-text">
+          <p>
+            Je suis Cynthia Pembe Kashobe, développeuse Web Full-Stack.
+            Je travaille sur la conception, le développement, la maintenance et
+            l'amélioration de solutions web.
+          </p>
+          <p>
+            Mon parcours m'a permis de développer des compétences en développement
+            front-end et back-end, notamment avec React, Python, Django, Flask,
+            Node.js et Laravel, ainsi qu'en création de sites WordPress.
+          </p>
+          <p>
+            Je m'intéresse particulièrement aux projets qui combinent technologie,
+            éducation, automatisation et services numériques utiles aux utilisateurs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Compétences</div>
+        <h2>Technologies que j'utilise</h2>
+        <p>Une sélection des technologies et outils présents dans mon parcours et mes projets.</p>
+      </div>
+
+      <div class="skills">
+        <article class="skill-card">
+          <h3>Frontend</h3>
+          <p>Création d'interfaces web responsives et interactives.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">TailwindCSS</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Backend</h3>
+          <p>Développement de serveurs, API et logique applicative.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">Django REST</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Laravel</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Données & API</h3>
+          <p>Persistance des données et communication entre applications.</p>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">REST API</span>
+            <span class="tag">JWT</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Outils & CMS</h3>
+          <p>Outils de développement, gestion de code et création de sites.</p>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">GitLab</span>
+            <span class="tag">Docker</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">Elementor</span>
+            <span class="tag">Divi</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Projets</div>
+        <h2>Quelques réalisations</h2>
+        <p>Trois projets représentatifs de mon travail et de mes compétences techniques.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project">
+          <div class="project-number">01</div>
+          <div>
+            <span class="status">Projet en cours</span>
+            <h3>KebaCode CCC</h3>
+            <p>
+              Développement d'une solution logicielle autonome destinée à fonctionner
+              hors ligne sur Raspberry Pi.
+            </p>
+            <ul>
+              <li>Développement du moteur applicatif en Python</li>
+              <li>Conception d'une API REST avec Flask</li>
+              <li>Persistance des données avec SQLite</li>
+              <li>Interface tactile en HTML, CSS et JavaScript</li>
+              <li>Grammaire LL(1) pour l'interprétation des commandes</li>
+              <li>Distance de Levenshtein pour améliorer la reconnaissance des commandes</li>
+              <li>Automate d'états à table de transitions</li>
+              <li>Préparation de l'intégration avec le matériel Raspberry Pi</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">HTML/CSS/JS</span>
+              <span class="tag">LL(1)</span>
+              <span class="tag">Levenshtein</span>
+              <span class="tag">Raspberry Pi</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-number">02</div>
+          <div>
+            <span class="status">En ligne</span>
+            <h3>EduConnect Africa</h3>
+            <p>
+              Plateforme dédiée à la formation en ligne et à l'apprentissage numérique,
+              avec des contenus de cours accessibles aux apprenants.
+            </p>
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Render</span>
+              <span class="tag">Formation en ligne</span>
+            </div>
+            <a class="project-link"
+               href="https://educonnect-africa.onrender.com"
+               target="_blank"
+               rel="noopener noreferrer">
+              Voir le projet ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-number">03</div>
+          <div>
+            <span class="status">Projet</span>
+            <h3>Marketplace / Kinshasa Mode</h3>
+            <p>
+              Projet de marketplace orienté commerce en ligne, pensé pour permettre
+              à plusieurs vendeurs de présenter leurs produits et de faciliter
+              les échanges avec les clients.
+            </p>
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Marketplace</span>
+              <span class="tag">Multi-vendeurs</span>
+              <span class="tag">WhatsApp Business</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Expérience</div>
+        <h2>Mon parcours professionnel</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="experience-item">
+          <h3>Web Master — Zoom Tech</h3>
+          <div class="date">Juin 2026 — Aujourd'hui</div>
+          <p>
+            Gestion, maintenance et mise à jour des sites web, intégration de contenus,
+            optimisation de l'affichage et suivi technique des plateformes.
+          </p>
+        </article>
+
+        <article class="experience-item">
+          <h3>Développeuse Web Full-Stack — Mans Consulting</h3>
+          <div class="date">Octobre 2025 — Mai 2026</div>
+          <p>
+            Conception et développement de sites web selon les besoins des projets.
+          </p>
+        </article>
+
+        <article class="experience-item">
+          <h3>Coach en Informatique de Base — Kadea Academy</h3>
+          <div class="date">Juin 2025 — Septembre 2025</div>
+          <p>
+            Accompagnement et formation des apprenants en informatique de base.
+          </p>
+        </article>
+
+        <article class="experience-item">
+          <h3>Consultante — Enabel / Kin Emploi</h3>
+          <div class="date">Mai 2025 — Octobre 2025</div>
+          <p>
+            Formation des jeunes en informatique de base dans le cadre du projet Kin Emploi.
+          </p>
+        </article>
+
+        <article class="experience-item">
+          <h3>Enseignante en Informatique</h3>
+          <div class="date">2023 — 2024</div>
+          <p>
+            Enseignement de l'informatique et accompagnement des apprenants.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="formation">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Formation</div>
+        <h2>Parcours académique et technique</h2>
+      </div>
+
+      <div class="education">
+        <article class="education-card">
+          <h3>Licence / Bac+5 en Informatique de Gestion</h3>
+          <p>
+            Option : Conception des Systèmes d'Information des Entreprises.
+          </p>
+        </article>
+
+        <article class="education-card">
+          <h3>Kadea Academy / Simplon — Web & Mobile</h3>
+          <p>
+            Formation orientée développement web et mobile, avec mise en pratique
+            à travers des projets.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Contact</div>
+        <h2>Parlons de votre opportunité</h2>
+        <p>
+          Je suis ouverte aux opportunités professionnelles, missions et collaborations
+          dans le domaine du développement web et des solutions numériques.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <a href="https://wa.me/243826782191" target="_blank" rel="noopener noreferrer">
+            WhatsApp : +243 826 782 191
+          </a>
+
+          <a href="https://github.com/ThiannaKashobe" target="_blank" rel="noopener noreferrer">
+            GitHub : ThiannaKashobe
+          </a>
+
+          <div>Développeuse Web Full-Stack · Kinshasa, RDC</div>
+        </div>
+
+        <form id="contactForm">
+          <div class="field">
+            <label for="name">Nom</label>
+            <input id="name" name="name" type="text" placeholder="Votre nom" required>
+          </div>
+
+          <div class="field">
+            <label for="subject">Objet</label>
+            <select id="subject" name="subject" required>
+              <option value="">Choisir</option>
+              <option>Opportunité d'emploi</option>
+              <option>Mission freelance</option>
+              <option>Collaboration</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Envoyer sur WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> Cynthia Pembe Kashobe</div>
+    <div>Développeuse Web Full-Stack · <a href="#accueil">Retour en haut ↑</a></div>
+  </div>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/243826782191"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contacter Cynthia sur WhatsApp">WA</a>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navList = document.getElementById("navList");
+
+  menuBtn.addEventListener("click", () => {
+    navList.classList.toggle("open");
+  });
+
+  document.querySelectorAll("#navList a").forEach(link => {
+    link.addEventListener("click", () => navList.classList.remove("open"));
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+
+    const text =
+      "Bonjour Cynthia, je m'appelle " + name +
+      ".%0A%0AObjet : " + subject +
+      "%0A%0A" + message;
+
+    window.open(
+      "https://wa.me/243826782191?text=" + text,
+      "_blank"
+    );
+  });
+</script>
+
+</body>
+</html>
