@@ -428,6 +428,18 @@
         align-items: flex-start;
       }
     }
+    .hero-photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid rgba(255,255,255,.22);
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .hero-photo { max-width: 360px; margin-inline: auto; }
+    }
   </style>
 </head>
 
@@ -471,6 +483,7 @@
       </div>
 
       <div class="hero-card">
+        <img class="hero-photo" src="./cynthia.webp.jpeg" alt="Portrait de Cynthia Pembe Kashobe" width="1024" height="1024" fetchpriority="high">
         <div class="code">&lt;developer /&gt;</div>
         <h2>Créer des solutions web utiles et fiables.</h2>
         <ul>
